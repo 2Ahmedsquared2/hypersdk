@@ -3,3 +3,10 @@ target
 /Cargo.lock
 *.json
 docs
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+credentials.*
+*.keystore

@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+# Triaged false positives (CI/CD, Ahmed's security order). Allowlisted by commit
+# (gitleaks 8.21.2 has no path+commit AND condition); each listed commit holds one of:
+#  - src/hypercore/types/mod.rs: Hyperliquid token_id values (public token identifiers) in test fixtures
+#  - src/hypercore/signing.rs:226 and src/hypercore/http.rs:764: 64-hex private keys written by the
+#    upstream author in unit tests (test-only signer keys, not real credentials)
+[allowlist]
+description = "Triaged test-vector and token-id false positives, by commit"
+commits = [
+    "325f12ccf6cbd0981c5934a71039a3bc5ad81794",
+    "4757e9d4982d4a7e9f5a14671313f2c908207493",
+    "4de4f173d7634147014b5b665f7c5db1a1904a02",
+    "579fa13661f6c5b8dc0be32a74cf15feef699a45",
+    "ec16932f072e3caa5193653663014ed449a721c6",
+]
